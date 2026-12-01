@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Eletivas | Escola</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio"><span class="brand-icon">✦</span><span>Conecta<span class="brand-light">Eletivas</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+    <nav id="mainNav">
+      <a href="#inicio" class="nav-link active">Início</a>
+      <a href="#eletivas" class="nav-link">Eletivas</a>
+      <a href="#inscricao" class="nav-link">Inscrição</a>
+      <a href="#informacoes" class="nav-link">Informações</a>
+      <a href="#gerenciar" class="nav-link">Gerenciamento</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <span class="eyebrow">APRENDA • EXPERIMENTE • DESCUBRA</span>
+        <h1>Escolha uma eletiva.<br><span>Descubra novas possibilidades.</span></h1>
+        <p>Explore atividades, conheça novas áreas e encontre uma eletiva que combine com seus interesses.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#eletivas">Explorar eletivas <span>→</span></a>
+          <a class="btn btn-outline" href="#inscricao">Fazer inscrição</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-circle circle-one"></div><div class="art-circle circle-two"></div>
+        <div class="art-card"><span>✦</span><strong>Seu futuro<br>começa com<br>uma escolha.</strong><small>CONHECIMENTO EM MOVIMENTO</small></div>
+        <div class="art-star">✳</div>
+      </div>
+    </section>
+
+    <section class="section" id="eletivas">
+      <div class="section-heading">
+        <div><span class="eyebrow">DESCUBRA SEU INTERESSE</span><h2>Eletivas disponíveis</h2><p>Conheça as opções e escolha aquela que mais combina com você.</p></div>
+        <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar eletiva..."></div>
+      </div>
+      <div class="filter-row" id="filterRow">
+        <button class="filter active" data-filter="Todas">Todas</button>
+        <button class="filter" data-filter="Tecnologia">Tecnologia</button>
+        <button class="filter" data-filter="Arte">Arte</button>
+        <button class="filter" data-filter="Ciências">Ciências</button>
+        <button class="filter" data-filter="Sociedade">Sociedade</button>
+      </div>
+      <div class="elective-grid" id="electiveGrid"></div>
+    </section>
+
+    <section class="signup-section" id="inscricao">
+      <div class="signup-copy"><span class="eyebrow">PARTICIPE</span><h2>Faça sua inscrição</h2><p>Preencha seus dados e selecione a eletiva desejada. Sua inscrição ficará registrada neste dispositivo.</p>
+        <div class="note"><span>ⓘ</span><span>Confira as informações antes de enviar. A inscrição é uma demonstração e não substitui a confirmação da escola.</span></div>
+      </div>
+      <form id="signupForm" class="form-card">
+        <h3>Dados do estudante</h3>
+        <label>Nome completo<input name="nome" required placeholder="Digite seu nome"></label>
+        <div class="form-row">
+          <label>Turma<input name="turma" required placeholder="Ex.: 1º A"></label>
+          <label>Turno<select name="turno" required><option value="">Selecione</option><option>Matutino</option><option>Vespertino</option><option>Integral</option></select></label>
+        </div>
+        <label>Escolha sua eletiva<select name="eletiva" id="electiveSelect" required><option value="">Selecione uma eletiva</option></select></label>
+        <label>Por que deseja participar? <textarea name="motivo" rows="3" placeholder="Conte um pouco sobre seu interesse (opcional)"></textarea></label>
+        <button class="btn btn-primary full" type="submit">Enviar inscrição <span>→</span></button>
+        <p class="form-feedback" id="formFeedback" role="status"></p>
+      </form>
+    </section>
+
+    <section class="section info-section" id="informacoes">
+      <div class="section-heading"><div><span class="eyebrow">FIQUE POR DENTRO</span><h2>Como funcionam as eletivas?</h2><p>Um espaço para aprender de forma prática e desenvolver novas habilidades.</p></div></div>
+      <div class="info-grid">
+        <article class="info-item"><span class="info-icon">01</span><h3>Explore</h3><p>Leia as descrições, áreas e objetivos de cada eletiva antes de escolher.</p></article>
+        <article class="info-item"><span class="info-icon">02</span><h3>Inscreva-se</h3><p>Informe seus dados e selecione a atividade que deseja frequentar.</p></article>
+        <article class="info-item"><span class="info-icon">03</span><h3>Acompanhe</h3><p>Consulte o gerenciamento para verificar as inscrições registradas neste dispositivo.</p></article>
+      </div>
+    </section>
+
+    <section class="section management" id="gerenciar">
+      <div class="section-heading"><div><span class="eyebrow">ÁREA DE ORGANIZAÇÃO</span><h2>Gerenciamento</h2><p>Consulte as inscrições recebidas e mantenha o controle das atividades.</p></div><span class="admin-label">PAINEL DEMONSTRATIVO</span></div>
+      <div class="stats">
+        <div class="stat-card"><span>Inscrições registradas</span><strong id="totalRegistrations">0</strong></div>
+        <div class="stat-card"><span>Eletivas cadastradas</span><strong id="totalElectives">6</strong></div>
+        <div class="stat-card"><span>Estudantes únicos</span><strong id="uniqueStudents">0</strong></div>
+      </div>
+      <div class="table-card"><div class="table-heading"><h3>Inscrições dos estudantes</h3><button class="btn btn-small btn-outline" id="exportBtn">Exportar CSV ↓</button></div>
+        <div class="table-scroll"><table><thead><tr><th>Estudante</th><th>Turma</th><th>Turno</th><th>Eletiva</th><th>Data</th><th>Ação</th></tr></thead><tbody id="registrationTable"><tr><td colspan="6" class="empty">Nenhuma inscrição registrada ainda.</td></tr></tbody></table></div>
+      </div>
+      <div class="manage-electives">
+        <div><h3>Adicionar eletiva</h3><p>Cadastre uma nova opção para aparecer na lista.</p></div>
+        <form id="addElectiveForm" class="add-form">
+          <input name="titulo" required placeholder="Nome da eletiva">
+          <select name="area" required><option value="">Área</option><option>Tecnologia</option><option>Arte</option><option>Ciências</option><option>Sociedade</option></select>
+          <input name="descricao" required placeholder="Breve descrição">
+          <button class="btn btn-primary btn-small" type="submit">Adicionar +</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#inicio"><span class="brand-icon">✦</span><span>Conecta<span class="brand-light">Eletivas</span></span></a><p>Um espaço para descobrir, aprender e escolher.</p><small>Projeto escolar demonstrativo • 2026</small></footer>
+  <script src="script.js"></script>
+</body>
+</html>
